@@ -12,11 +12,19 @@ import "./Experience.css";
 
 const experiences = [
   {
-    id: "telus",
+    id: "telus-ml",
     logo: telus,
-    title: "Incoming Cybersecurity Engineer",
-    company: "Telus",
-    period: "October 2025 - Present",
+    title: "Machine Learning Engineer",
+    company: "TELUS",
+    period: "July 2026 - Present",
+    location: "Toronto, ON",
+  },
+  {
+    id: "telus-swe",
+    logo: telus,
+    title: "Software Engineer",
+    company: "TELUS",
+    period: "October 2025 - July 2026",
     location: "Toronto, ON",
   },
   {

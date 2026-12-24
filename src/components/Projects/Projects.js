@@ -7,6 +7,7 @@ import bank from "../../Assets/Projects/bank.png";
 import basketball from "../../Assets/Projects/basketball.png";
 import bookstore from "../../Assets/Projects/book-shop.png";
 import discord from "../../Assets/Projects/discord.png";
+import editrace from "../../Assets/Projects/editrace.svg";
 import doorlock from "../../Assets/Projects/keypad.png";
 import analysis from "../../Assets/Projects/prison.png";
 import recognize from "../../Assets/Projects/recognize.png";
@@ -46,43 +47,68 @@ function Projects() {
     {
       imgPath: LLM,
       isBlog: false,
-      title: "LLM Tabular Data Analysis",
+      title: "Just Send The Table To The LLM",
       description: (
         <ul>
           <li>
-            System accepts tabular data input in formats like CSV and or Excel
-          </li>
-          <li>Manipulating data processing using Pandas</li>
-          <li>
-            Using machine learning techniques such as regression analysis,
-            clustering, or clustering
+            Full-stack application that uses LLMs to preprocess CSV and JSON
+            files for summaries and interactive visualizations from open-ended
+            prompts
           </li>
           <li>
-            LLM can detect trends and patterns, to summarize and display
-            visualizations of the tabular data
+            Uses LangChain to run GPT-4o and Gemini 1.5 Flash side by side for
+            different use cases
+          </li>
+          <li>
+            Led the interactive visualizations and LLM integration team to a
+            response time of 1 second
           </li>
         </ul>
       ),
       skills: [
-        createSkill("Python", "#3776ab"),
-        createSkill("FastAPI", "#1c3950ff"),
-        createSkill("SQL", "#336791"),
-        createSkill("MongoDB", "#47A248"),
-        createSkill("Docker", "#2496ED"),
-        createSkill("Kubernetes", "#326CE5"),
-        createSkill("React", "#61DAFB"),
-        createSkill("JavaScript", "#F5BF03"),
-        createSkill("TypeScript", "#2335fcff"),
-        createSkill("NextJS", "#27c08aff"),
+        createSkill("GPT-4o", "#0d8a6a"),
+        createSkill("Gemini 1.5 Flash", "#1a62d6"),
+        createSkill("LangChain", "#1c3c3c"),
         createSkill("Tailwind CSS", "#336d59ff"),
-        createSkill("Azure", "#1520A6"),
-        createSkill("Azure Blob Storage", "#170e2fff"),
-        createSkill("OpenAI", "#eb0c92ff"),
-        createSkill("Prompt Engineering", "#7b0c4fff"),
-        createSkill("Fine-tuning LLM's", "#7d4b69ff"),
+        createSkill("NextJS", "#27c08aff"),
+        createSkill("FastAPI", "#1c3950ff"),
+        createSkill("PostgreSQL", "#336791"),
+        createSkill("AWS", "#b35c00"),
       ],
       subtitle: "Completed",
       ghLink: "https://github.com/TabularLLM",
+    },
+    {
+      imgPath: editrace,
+      isBlog: false,
+      title: "Editrace",
+      description: (
+        <ul>
+          <li>
+            Reverse-engineers short-form videos into editable templates, and
+            rebuilds them in DaVinci Resolve, Premiere Pro, Final Cut Pro and
+            CapCut in under 2 minutes
+          </li>
+          <li>
+            RAG template assistant with hybrid pgvector and full-text retrieval
+            over editor docs
+          </li>
+          <li>
+            Remote MCP server plus a local "Bridge", so clients like Claude and
+            Cursor can apply templates directly in the editor
+          </li>
+        </ul>
+      ),
+      skills: [
+        createSkill("NextJS", "#27c08aff"),
+        createSkill("TypeScript", "#2335fcff"),
+        createSkill("Supabase", "#1f7a50"),
+        createSkill("Python", "#3776ab"),
+        createSkill("MCP", "#7b0c4fff"),
+        createSkill("Stripe", "#635BFF"),
+        createSkill("OpenTimelineIO", "#7d4b69ff"),
+        createSkill("RAG", "#1520A6"),
+      ],
     },
     {
       imgPath: Satellite,

@@ -109,10 +109,12 @@ function ProjectCards(props) {
               flexWrap: "wrap",
             }}
           >
-            <Button variant="primary" href={props.ghLink} target="_blank">
-              <BsGithub /> &nbsp;
-              {props.isBlog ? "Blog" : "GitHub"}
-            </Button>
+            {props.ghLink && (
+              <Button variant="primary" href={props.ghLink} target="_blank">
+                <BsGithub /> &nbsp;
+                {props.isBlog ? "Blog" : "GitHub"}
+              </Button>
+            )}
             {!props.isBlog && props.demoLink && (
               <Button variant="primary" href={props.demoLink} target="_blank">
                 <CgWebsite /> &nbsp; Demo
