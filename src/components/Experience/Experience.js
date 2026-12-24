@@ -8,6 +8,7 @@ import scotiabank from "../../Assets/Projects/scotiabank.png";
 import td from "../../Assets/Projects/td.png";
 import telus from "../../Assets/Projects/telus.png";
 import Particle from "../Particle";
+import "./Experience.css";
 
 const experiences = [
   {
@@ -119,117 +120,107 @@ function Experience() {
                 justifyContent: "center",
               }}
             >
-              {/* Company Logo */}
               <div
-                style={{
-                  width: "140px",
-                  height: "140px",
-                  borderRadius: "50%",
-                  backgroundColor: "#fff",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  border:
-                    hoveredItem === exp.id
-                      ? "4px solid #d11dd1"
-                      : "4px solid #333",
-                  transition: "all 0.3s ease",
-                  transform: hoveredItem === exp.id ? "scale(1.1)" : "scale(1)",
-                  boxShadow:
-                    hoveredItem === exp.id
-                      ? "0 0 25px rgba(209, 29, 209, 0.5)"
-                      : "0 0 15px rgba(0,0,0,0.3)",
-                  zIndex: 2,
-                  position: "relative",
-                  cursor: "pointer",
-                }}
+                className="experience-item"
+                tabIndex={0}
                 onMouseEnter={() => setHoveredItem(exp.id)}
                 onMouseLeave={() => setHoveredItem(null)}
+                onFocus={() => setHoveredItem(exp.id)}
+                onBlur={() => setHoveredItem(null)}
               >
-                <img
-                  src={exp.logo}
-                  alt={exp.company}
+                {/* Company Logo */}
+                <div
                   style={{
-                    width: "100px",
-                    height: "100px",
-                    objectFit: "contain",
+                    width: "140px",
+                    height: "140px",
                     borderRadius: "50%",
+                    backgroundColor: "#fff",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    border:
+                      hoveredItem === exp.id
+                        ? "4px solid #d11dd1"
+                        : "4px solid #333",
+                    transition: "all 0.3s ease",
+                    transform:
+                      hoveredItem === exp.id ? "scale(1.1)" : "scale(1)",
+                    boxShadow:
+                      hoveredItem === exp.id
+                        ? "0 0 25px rgba(209, 29, 209, 0.5)"
+                        : "0 0 15px rgba(0,0,0,0.3)",
+                    zIndex: 2,
+                    position: "relative",
+                    cursor: "pointer",
                   }}
-                />
-
-                {/* Hover Card - Positioned to the right */}
-                {hoveredItem === exp.id && (
-                  <div
-                    className="hover-card"
+                >
+                  <img
+                    src={exp.logo}
+                    alt={exp.company}
                     style={{
-                      position: "absolute",
-                      left: "160px",
-                      top: "50%",
-                      transform: "translateY(-50%)",
-                      backgroundColor: "#1a1a2e",
-                      borderRadius: "12px",
-                      padding: "2rem",
-                      boxShadow: "0 0 20px rgba(209, 29, 209, 0.3)",
-                      border: "1px solid #333",
-                      width: "400px",
-                      zIndex: 10,
-                      animation:
-                        "slideInFromLeft 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
-                      opacity: 1,
+                      width: "100px",
+                      height: "100px",
+                      objectFit: "contain",
+                      borderRadius: "50%",
+                    }}
+                  />
+                </div>
+
+                {/* Beside the logo on hover with a mouse, always below it otherwise */}
+                <div
+                  className={`hover-card ${hoveredItem === exp.id ? "is-active" : ""}`}
+                >
+                  {/* Job Title */}
+                  <h3
+                    className="card-title"
+                    style={{
+                      color: "#d11dd1",
+                      fontSize: "1.4rem",
+                      fontWeight: "bold",
+                      marginBottom: "0.5rem",
+                      margin: 0,
                     }}
                   >
-                    {/* Job Title */}
-                    <h3
-                      className="card-title"
-                      style={{
-                        color: "#d11dd1",
-                        fontSize: "1.4rem",
-                        fontWeight: "bold",
-                        marginBottom: "0.5rem",
-                        margin: 0,
-                      }}
-                    >
-                      {exp.title}
-                    </h3>
+                    {exp.title}
+                  </h3>
 
-                    {/* Company */}
-                    <h4
-                      style={{
-                        color: "#fff",
-                        fontSize: "1.2rem",
-                        marginBottom: "0.3rem",
-                        fontStyle: "italic",
-                        margin: "0.5rem 0",
-                      }}
-                    >
-                      {exp.company}
-                    </h4>
+                  {/* Company */}
+                  <h4
+                    style={{
+                      color: "#fff",
+                      fontSize: "1.2rem",
+                      marginBottom: "0.3rem",
+                      fontStyle: "italic",
+                      margin: "0.5rem 0",
+                    }}
+                  >
+                    {exp.company}
+                  </h4>
 
-                    {/* Period */}
-                    <p
-                      style={{
-                        color: "#ccc",
-                        fontSize: "1rem",
-                        fontStyle: "italic",
-                        marginBottom: "0.3rem",
-                        margin: "0.3rem 0",
-                      }}
-                    >
-                      {exp.period}
-                    </p>
+                  {/* Period */}
+                  <p
+                    style={{
+                      color: "#ccc",
+                      fontSize: "1rem",
+                      fontStyle: "italic",
+                      marginBottom: "0.3rem",
+                      margin: "0.3rem 0",
+                    }}
+                  >
+                    {exp.period}
+                  </p>
 
-                    {/* Location */}
-                    <p
-                      style={{
-                        color: "#ccc",
-                        fontSize: "1rem",
-                        margin: "0.3rem 0",
-                      }}
-                    >
-                      {exp.location}
-                    </p>
-                  </div>
-                )}
+                  {/* Location */}
+                  <p
+                    style={{
+                      color: "#ccc",
+                      fontSize: "1rem",
+                      margin: "0.3rem 0",
+                    }}
+                  >
+                    {exp.location}
+                  </p>
+                </div>
               </div>
             </div>
           ))}

@@ -18,7 +18,7 @@ function ProjectCards(props) {
       <Card.Img
         variant="top"
         src={props.imgPath}
-        alt="card-img"
+        alt=""
         className="card-img"
       />
       <Card.Body

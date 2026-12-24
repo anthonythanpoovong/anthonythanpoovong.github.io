@@ -17,6 +17,7 @@ function Home2() {
               <li className="social-icons">
                 <a
                   href="https://github.com/anthonythanpoovong"
+                  aria-label="GitHub"
                   target="_blank"
                   rel="noreferrer"
                   className="icon-colour  home-social-icons"
@@ -27,6 +28,7 @@ function Home2() {
               <li className="social-icons">
                 <a
                   href="https://www.linkedin.com/in/anthony-thanpoovong/"
+                  aria-label="LinkedIn"
                   target="_blank"
                   rel="noreferrer"
                   className="icon-colour  home-social-icons"
@@ -37,6 +39,7 @@ function Home2() {
               <li className="social-icons">
                 <a
                   href="https://www.instagram.com/anthony.thanpoovong/"
+                  aria-label="Instagram"
                   target="_blank"
                   rel="noreferrer"
                   className="icon-colour home-social-icons"
@@ -47,6 +50,7 @@ function Home2() {
               <li className="social-icons">
                 <a
                   href="https://www.youtube.com/channel/UCJb3L3X07FZFC0RqPj8nRTQ"
+                  aria-label="YouTube"
                   target="_blank"
                   rel="noreferrer"
                   className="icon-colour  home-social-icons"
@@ -57,6 +61,7 @@ function Home2() {
               <li className="social-icons">
                 <a
                   href="https://www.tiktok.com/@anthony.thanpoovong"
+                  aria-label="TikTok"
                   target="_blank"
                   rel="noreferrer"
                   className="icon-colour  home-social-icons"

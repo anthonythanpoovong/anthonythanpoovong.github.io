@@ -134,7 +134,7 @@ function Projects() {
             road signs from different angles, weather conditions, and lighting
           </li>
           <li>
-            Enables autonomous vehicles to recognize and respond accordinly to
+            Enables autonomous vehicles to recognize and respond accordingly to
             road signs
           </li>
         </ul>
@@ -212,9 +212,9 @@ function Projects() {
           <li>
             Replicating the discord application both front-end and back-end
           </li>
-          <li>User's are able to login and message other people</li>
+          <li>Users are able to login and message other people</li>
           <li>These messages are stored on the user's account</li>
-          <li>User's are able to create servers and group chats as well</li>
+          <li>Users are able to create servers and group chats as well</li>
         </ul>
       ),
       skills: [
@@ -234,7 +234,7 @@ function Projects() {
     {
       imgPath: basketball,
       isBlog: false,
-      title: "NBA Sports Betting Analyis Application",
+      title: "NBA Sports Betting Analysis Application",
       description: (
         <ul>
           <li>Predicts odds for a player's points, assists, and rebounds</li>
@@ -266,7 +266,7 @@ function Projects() {
         <ul>
           <li>Resume-building web application</li>
           <li>
-            Users can login, create, edit and save resumes with their registed
+            Users can login, create, edit and save resumes with their registered
             account
           </li>
           <li>
@@ -294,7 +294,7 @@ function Projects() {
       description: (
         <ul>
           <li>
-            A book store application thats allows customers to purchase books
+            A book store application that allows customers to purchase books
             from a catalog using checkboxes
           </li>
           <li>Owners can add books and adjust prices</li>
@@ -333,7 +333,7 @@ function Projects() {
         <ul>
           <li>1 or 2-player Tic-Tac-Toe game</li>
           <li>If one player, user versus an AI</li>
-          <li>Implemented using Python and and GUI uses Tkinter</li>
+          <li>Implemented using Python, and the GUI uses Tkinter</li>
         </ul>
       ),
       skills: [createSkill("Python", "#3776ab")],
@@ -346,7 +346,7 @@ function Projects() {
       title: "Helicopter Prison Break Analysis",
       description: (
         <ul>
-          <li>Peformed Data Analysis to analyze helicopter prison breaks</li>
+          <li>Performed Data Analysis to analyze helicopter prison breaks</li>
           <li>Used Python and Jupyter Notebook</li>
           <li>Created infographics and charts for data visualization</li>
         </ul>
@@ -425,6 +425,7 @@ function Projects() {
         >
           <button
             onClick={prevProjects}
+            aria-label="Previous projects"
             style={{
               background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
               border: "none",
@@ -466,6 +467,7 @@ function Projects() {
 
           <button
             onClick={nextProjects}
+            aria-label="Next projects"
             style={{
               background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
               border: "none",
@@ -508,7 +510,8 @@ function Projects() {
         >
           {getCurrentProjects().map((project, index) => (
             <Col
-              md={4}
+              md={6}
+              xl={4}
               key={`${currentIndex}-${index}`}
               className="project-card"
               style={{ display: "flex" }}
@@ -533,22 +536,27 @@ function Projects() {
             display: "flex",
             justifyContent: "center",
             marginTop: "20px",
-            gap: "10px",
           }}
         >
           {Array.from({ length: totalPages }, (_, index) => (
             <button
               key={index}
               onClick={() => setCurrentIndex(index)}
+              aria-label={`Projects page ${index + 1}`}
+              aria-current={currentIndex === index}
               style={{
-                width: "12px",
-                height: "12px",
+                width: "44px",
+                height: "44px",
+                padding: "16px",
+                boxSizing: "border-box",
                 borderRadius: "50%",
                 border: "none",
                 background:
                   currentIndex === index
                     ? "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
-                    : "rgba(255,255,255,0.3)",
+                    : "linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3))",
+                backgroundClip: "content-box",
+                backgroundOrigin: "content-box",
                 cursor: "pointer",
                 transition: "all 0.3s ease",
               }}

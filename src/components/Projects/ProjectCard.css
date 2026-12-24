@@ -48,7 +48,7 @@
 .project-card-view .card-title {
     font-size: 1.8em;
     font-weight: bold;
-    color: #6f42c1;
+    color: var(--imp-text-color);
     text-align: center;
     margin-bottom: 15px;
     text-transform: uppercase;
