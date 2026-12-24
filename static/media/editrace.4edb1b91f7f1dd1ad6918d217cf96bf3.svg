@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-label="Editrace">
+  <title>Editrace</title>
+  <!-- Ink plate, then the unmodified icon-dark mark from the Editrace brand kit -->
+  <rect x="100" y="100" width="800" height="800" rx="150" fill="#141412"/>
+  <svg x="240" y="260" width="520" height="480" viewBox="0 0 520 480">
+    <path fill="#EFEBE3" d="M100 0H420V480H100ZM170 70V410H350V70Z"/>
+    <path fill="#E5553F" d="M0 210H520V270H0Z"/>
+  </svg>
+</svg>
