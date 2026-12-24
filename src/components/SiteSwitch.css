@@ -1,0 +1,57 @@
+/* Same control lives in public/ugc/index.html, themed for that page. */
+.site-switch {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  width: 124px;
+  height: 44px;
+  margin-right: auto;
+  padding: 4px;
+  box-sizing: border-box;
+  border: 1.5px solid #8a49a8;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.site-switch:hover {
+  border-color: #c95bf5;
+}
+
+.site-switch:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.site-switch span {
+  position: relative;
+  color: #d9c8e6;
+  transition: color 0.2s ease;
+}
+
+.site-switch:hover span,
+.site-switch .site-switch-on {
+  color: #fff;
+}
+
+.site-switch::before {
+  content: "";
+  position: absolute;
+  inset: 4px 50% 4px 4px;
+  border-radius: 999px;
+  background: #7a35a0;
+  view-transition-name: site-switch-thumb;
+}
+
+/* Cross-fades between the two sites and slides the thumb across. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}

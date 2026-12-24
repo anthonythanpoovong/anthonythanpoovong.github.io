@@ -13,6 +13,7 @@ import {
   Routes,
 } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
+import UgcRedirect from "./components/UgcRedirect";
 import "./style.css";
 import "./App.css";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -40,6 +41,7 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/resume" element={<Resume />} />
           <Route path="/experience" element={<Experience />} />
+          <Route path="/ugc" element={<UgcRedirect />} />
         </Routes>
         <Footer />
       </div>
