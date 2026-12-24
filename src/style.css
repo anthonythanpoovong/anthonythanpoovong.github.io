@@ -847,3 +847,39 @@ button:focus {
 .fork-btn-inner::after {
   display: none !important;
 }
+
+/* Touch targets and phone layout for the icon links */
+.footer-icons .social-icons {
+  padding: 0;
+}
+.footer-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+.footer-copywright a {
+  display: inline-block;
+  padding: 10px 6px;
+}
+.home-about-social-links {
+  padding-left: 0 !important;
+}
+@media (max-width: 480px) {
+  .home-about-social-links .social-icons {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+}
+
+/* Smallest phones: keep the logo, switch and menu button on one line, and the name on screen */
+@media (max-width: 359px) {
+  .navbar {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+  .heading-name {
+    font-size: 2rem !important;
+  }
+}

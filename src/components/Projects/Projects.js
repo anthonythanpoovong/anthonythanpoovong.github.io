@@ -7,6 +7,7 @@ import bank from "../../Assets/Projects/bank.png";
 import basketball from "../../Assets/Projects/basketball.png";
 import bookstore from "../../Assets/Projects/book-shop.png";
 import discord from "../../Assets/Projects/discord.png";
+import editrace from "../../Assets/Projects/editrace.svg";
 import doorlock from "../../Assets/Projects/keypad.png";
 import analysis from "../../Assets/Projects/prison.png";
 import recognize from "../../Assets/Projects/recognize.png";
@@ -46,43 +47,68 @@ function Projects() {
     {
       imgPath: LLM,
       isBlog: false,
-      title: "LLM Tabular Data Analysis",
+      title: "Just Send The Table To The LLM",
       description: (
         <ul>
           <li>
-            System accepts tabular data input in formats like CSV and or Excel
-          </li>
-          <li>Manipulating data processing using Pandas</li>
-          <li>
-            Using machine learning techniques such as regression analysis,
-            clustering, or clustering
+            Full-stack application that uses LLMs to preprocess CSV and JSON
+            files for summaries and interactive visualizations from open-ended
+            prompts
           </li>
           <li>
-            LLM can detect trends and patterns, to summarize and display
-            visualizations of the tabular data
+            Uses LangChain to run GPT-4o and Gemini 1.5 Flash side by side for
+            different use cases
+          </li>
+          <li>
+            Led the interactive visualizations and LLM integration team to a
+            response time of 1 second
           </li>
         </ul>
       ),
       skills: [
-        createSkill("Python", "#3776ab"),
-        createSkill("FastAPI", "#1c3950ff"),
-        createSkill("SQL", "#336791"),
-        createSkill("MongoDB", "#47A248"),
-        createSkill("Docker", "#2496ED"),
-        createSkill("Kubernetes", "#326CE5"),
-        createSkill("React", "#61DAFB"),
-        createSkill("JavaScript", "#F5BF03"),
-        createSkill("TypeScript", "#2335fcff"),
-        createSkill("NextJS", "#27c08aff"),
+        createSkill("GPT-4o", "#0d8a6a"),
+        createSkill("Gemini 1.5 Flash", "#1a62d6"),
+        createSkill("LangChain", "#1c3c3c"),
         createSkill("Tailwind CSS", "#336d59ff"),
-        createSkill("Azure", "#1520A6"),
-        createSkill("Azure Blob Storage", "#170e2fff"),
-        createSkill("OpenAI", "#eb0c92ff"),
-        createSkill("Prompt Engineering", "#7b0c4fff"),
-        createSkill("Fine-tuning LLM's", "#7d4b69ff"),
+        createSkill("NextJS", "#27c08aff"),
+        createSkill("FastAPI", "#1c3950ff"),
+        createSkill("PostgreSQL", "#336791"),
+        createSkill("AWS", "#b35c00"),
       ],
       subtitle: "Completed",
       ghLink: "https://github.com/TabularLLM",
+    },
+    {
+      imgPath: editrace,
+      isBlog: false,
+      title: "Editrace",
+      description: (
+        <ul>
+          <li>
+            Reverse-engineers short-form videos into editable templates, and
+            rebuilds them in DaVinci Resolve, Premiere Pro, Final Cut Pro and
+            CapCut in under 2 minutes
+          </li>
+          <li>
+            RAG template assistant with hybrid pgvector and full-text retrieval
+            over editor docs
+          </li>
+          <li>
+            Remote MCP server plus a local "Bridge", so clients like Claude and
+            Cursor can apply templates directly in the editor
+          </li>
+        </ul>
+      ),
+      skills: [
+        createSkill("NextJS", "#27c08aff"),
+        createSkill("TypeScript", "#2335fcff"),
+        createSkill("Supabase", "#1f7a50"),
+        createSkill("Python", "#3776ab"),
+        createSkill("MCP", "#7b0c4fff"),
+        createSkill("Stripe", "#635BFF"),
+        createSkill("OpenTimelineIO", "#7d4b69ff"),
+        createSkill("RAG", "#1520A6"),
+      ],
     },
     {
       imgPath: Satellite,
@@ -134,7 +160,7 @@ function Projects() {
             road signs from different angles, weather conditions, and lighting
           </li>
           <li>
-            Enables autonomous vehicles to recognize and respond accordinly to
+            Enables autonomous vehicles to recognize and respond accordingly to
             road signs
           </li>
         </ul>
@@ -212,9 +238,9 @@ function Projects() {
           <li>
             Replicating the discord application both front-end and back-end
           </li>
-          <li>User's are able to login and message other people</li>
+          <li>Users are able to login and message other people</li>
           <li>These messages are stored on the user's account</li>
-          <li>User's are able to create servers and group chats as well</li>
+          <li>Users are able to create servers and group chats as well</li>
         </ul>
       ),
       skills: [
@@ -234,7 +260,7 @@ function Projects() {
     {
       imgPath: basketball,
       isBlog: false,
-      title: "NBA Sports Betting Analyis Application",
+      title: "NBA Sports Betting Analysis Application",
       description: (
         <ul>
           <li>Predicts odds for a player's points, assists, and rebounds</li>
@@ -266,7 +292,7 @@ function Projects() {
         <ul>
           <li>Resume-building web application</li>
           <li>
-            Users can login, create, edit and save resumes with their registed
+            Users can login, create, edit and save resumes with their registered
             account
           </li>
           <li>
@@ -294,7 +320,7 @@ function Projects() {
       description: (
         <ul>
           <li>
-            A book store application thats allows customers to purchase books
+            A book store application that allows customers to purchase books
             from a catalog using checkboxes
           </li>
           <li>Owners can add books and adjust prices</li>
@@ -333,7 +359,7 @@ function Projects() {
         <ul>
           <li>1 or 2-player Tic-Tac-Toe game</li>
           <li>If one player, user versus an AI</li>
-          <li>Implemented using Python and and GUI uses Tkinter</li>
+          <li>Implemented using Python, and the GUI uses Tkinter</li>
         </ul>
       ),
       skills: [createSkill("Python", "#3776ab")],
@@ -346,7 +372,7 @@ function Projects() {
       title: "Helicopter Prison Break Analysis",
       description: (
         <ul>
-          <li>Peformed Data Analysis to analyze helicopter prison breaks</li>
+          <li>Performed Data Analysis to analyze helicopter prison breaks</li>
           <li>Used Python and Jupyter Notebook</li>
           <li>Created infographics and charts for data visualization</li>
         </ul>
@@ -425,6 +451,7 @@ function Projects() {
         >
           <button
             onClick={prevProjects}
+            aria-label="Previous projects"
             style={{
               background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
               border: "none",
@@ -466,6 +493,7 @@ function Projects() {
 
           <button
             onClick={nextProjects}
+            aria-label="Next projects"
             style={{
               background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
               border: "none",
@@ -508,7 +536,8 @@ function Projects() {
         >
           {getCurrentProjects().map((project, index) => (
             <Col
-              md={4}
+              md={6}
+              xl={4}
               key={`${currentIndex}-${index}`}
               className="project-card"
               style={{ display: "flex" }}
@@ -533,22 +562,27 @@ function Projects() {
             display: "flex",
             justifyContent: "center",
             marginTop: "20px",
-            gap: "10px",
           }}
         >
           {Array.from({ length: totalPages }, (_, index) => (
             <button
               key={index}
               onClick={() => setCurrentIndex(index)}
+              aria-label={`Projects page ${index + 1}`}
+              aria-current={currentIndex === index}
               style={{
-                width: "12px",
-                height: "12px",
+                width: "44px",
+                height: "44px",
+                padding: "16px",
+                boxSizing: "border-box",
                 borderRadius: "50%",
                 border: "none",
                 background:
                   currentIndex === index
                     ? "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
-                    : "rgba(255,255,255,0.3)",
+                    : "linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3))",
+                backgroundClip: "content-box",
+                backgroundOrigin: "content-box",
                 cursor: "pointer",
                 transition: "all 0.3s ease",
               }}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Container, Row } from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 import { AiOutlineDownload } from "react-icons/ai";
@@ -12,20 +12,22 @@ import Particle from "../Particle";
 pdfjs.GlobalWorkerOptions.workerSrc =
   "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.8.69/pdf.worker.mjs";
 
+const MAX_PAGE_WIDTH = 1040;
+
 function ResumeNew() {
-  const [width, setWidth] = useState(1200);
-  const [numPages, setNumPages] = useState(null);
+  const container = useRef(null);
+  const [width, setWidth] = useState(MAX_PAGE_WIDTH);
 
   useEffect(() => {
-    setWidth(window.innerWidth);
+    const fitToScreen = () =>
+      setWidth(Math.min(container.current.clientWidth, MAX_PAGE_WIDTH));
+    fitToScreen();
+    window.addEventListener("resize", fitToScreen);
+    return () => window.removeEventListener("resize", fitToScreen);
   }, []);
 
-  function onDocumentLoadSuccess({ numPages }) {
-    setNumPages(numPages);
-  }
-
   return (
-    <div>
+    <div ref={container}>
       <Container fluid className="resume-section">
         <Particle />
         <Row style={{ justifyContent: "center", position: "relative" }}></Row>
@@ -34,12 +36,11 @@ function ResumeNew() {
           <Document
             file={pdf}
             className="d-flex justify-content-center"
-            onLoadSuccess={onDocumentLoadSuccess}
             onLoadError={(error) => console.error("PDF load error:", error)}
           >
             <Page
               pageNumber={1}
-              scale={width > 786 ? 1.7 : 0.6}
+              width={width}
               renderTextLayer={false}
               renderAnnotationLayer={false}
             />

@@ -18,11 +18,16 @@ function AboutCard() {
             <span className="purple">Anthony Thanpoovong </span>
             and I'm from <span className="purple"> Toronto, Ontario.</span>
             <br />
-            I'm a recent new graduate from Toronto Metropolitan University with
-            a degree in <span className="purple"> Software Engineering.</span>
+            I'm a <span className="purple">Machine Learning Engineer</span> at
+            TELUS, working on LLM evaluation, RAG pipelines and AI agents.
+            Before that, I helped build TELUS's Sovereign AI Factory as a
+            Software Engineer.
             <br />
-            I'm passionate about software development, security and AI related
-            work.
+            <br />
+            I have a Bachelor of Engineering in Computer Engineering from
+            Toronto Metropolitan University. Next up is a Master of Computer
+            Science in Artificial Intelligence at{" "}
+            <span className="purple">Georgia Tech</span> in January 2027.
             <br />
             <br />
             In my free time, I enjoy

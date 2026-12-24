@@ -4,7 +4,7 @@ function Type() {
   return (
     <Typewriter
       options={{
-        strings: ["Software Engineer", "Security Engineer", "AI Enthusiast"],
+        strings: ["Machine Learning Engineer", "Software Engineer", "AI Enthusiast"],
         autoStart: true,
         loop: true,
         deleteSpeed: 50,
