@@ -22,26 +22,18 @@ function Home() {
         </div>
         <nav className="menu" aria-label="Sections">
           <ul>
-            {sections.map((section, index) => {
-              const props = {
-                className: index === selected ? "is-selected" : undefined,
-                onMouseEnter: () => setSelected(index),
-                onFocus: () => setSelected(index),
-              };
-              return (
-                <li key={section.name}>
-                  {section.standalone ? (
-                    <a href={section.path} {...props}>
-                      {section.label}
-                    </a>
-                  ) : (
-                    <Link to={section.path} {...props}>
-                      {section.label}
-                    </Link>
-                  )}
-                </li>
-              );
-            })}
+            {sections.map((section, index) => (
+              <li key={section.name}>
+                <Link
+                  to={section.path}
+                  className={index === selected ? "is-selected" : undefined}
+                  onMouseEnter={() => setSelected(index)}
+                  onFocus={() => setSelected(index)}
+                >
+                  {section.label}
+                </Link>
+              </li>
+            ))}
           </ul>
           <p className="hint">
             <span className="hint-keys">
@@ -57,13 +49,11 @@ function Home() {
         </nav>
       </div>
       <footer className="home-links">
-        {links.map((link) => (
-          <a key={link.name} href={link.href}>
-            {link.label}
+        {links.map(({ name, label, Icon, href }) => (
+          <a key={name} href={href} aria-label={label} title={label}>
+            <Icon aria-hidden="true" />
           </a>
         ))}
-        <a href="/cutroom/terms/">Terms</a>
-        <a href="/cutroom/privacy/">Privacy</a>
       </footer>
     </>
   );

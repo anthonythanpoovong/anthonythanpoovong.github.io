@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import Farm from "../farm/Farm";
+import SoundToggle from "../sound/SoundToggle";
+import { play } from "../sound/player";
 import { links, sections } from "./sections";
 import SiteSwitch from "./SiteSwitch";
 import "./Terminal.css";
@@ -25,11 +27,6 @@ function Terminal() {
   // Enter on an empty prompt runs the suggestion shown in it.
   const suggestion = isHome ? sections[selected].name : "menu";
 
-  const open = (section) => {
-    if (section.standalone) window.location.assign(section.path);
-    else navigate(section.path);
-  };
-
   const run = (text) => {
     const name = text
       .trim()
@@ -39,11 +36,14 @@ function Terminal() {
     const link = links.find((item) => item.name === name);
     setCommand("");
     setMessage("");
-    if (section) open(section);
+    if (section) navigate(section.path);
     else if (link) window.location.assign(link.href);
     else if (name === "menu" || name === "back") navigate("/");
     else if (name === "help" || name === "ls") setMessage(HELP);
-    else setMessage(`"${text.trim()}" is not a command. ${HELP}`);
+    else {
+      play("error");
+      setMessage(`"${text.trim()}" is not a command. ${HELP}`);
+    }
   };
 
   useEffect(() => {
@@ -51,6 +51,14 @@ function Terminal() {
     setMessage("");
     document.title = `${current ? `${current.label} | ` : ""}Anthony Thanpoovong`;
   }, [current]);
+
+  // Covers clicks, commands and the browser's back button alike.
+  const lastPath = useRef(pathname);
+  useEffect(() => {
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
+    play(isHome ? "back" : "open");
+  }, [pathname, isHome]);
 
   // On a phone this would open the keyboard over the page.
   useEffect(() => {
@@ -65,6 +73,7 @@ function Terminal() {
       const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
       if (step && isHome) {
         event.preventDefault();
+        play("move");
         setCommand("");
         setSelected(
           (index) => (index + step + sections.length) % sections.length,
@@ -89,6 +98,7 @@ function Terminal() {
           <Link to="/" className="terminal-title">
             anthony.exe
           </Link>
+          <SoundToggle />
           <SiteSwitch />
         </header>
 

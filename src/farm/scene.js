@@ -13,7 +13,7 @@ const TILE = { width: 16, height: 11, rows: 2 };
 const TICKS_PER_STAGE = { dry: 80, watered: 25 };
 const RIPE = 3;
 
-export function createScene(canvas, { onHarvest, still }) {
+export function createScene(canvas, { onHarvest, onSound, still }) {
   const ctx = canvas.getContext("2d");
   const random = makeRandom(11);
   const between = (low, high) => low + random() * (high - low);
@@ -198,6 +198,7 @@ export function createScene(canvas, { onHarvest, still }) {
     const y = tile.y + 8;
     const crop = planted.get(tile.key);
     if (!crop) {
+      onSound("plant");
       planted.set(tile.key, {
         kind: Math.floor(random() * cropKinds),
         age: 0,
@@ -209,8 +210,10 @@ export function createScene(canvas, { onHarvest, still }) {
       splash(x, y - 6, cropColor(crop.kind), 8);
       add({ x: x - 2, y: y - 10, image: sprites.heart, vy: -1, life: 10 });
       onHarvest();
+      onSound("harvest");
     } else {
       crop.wet = true;
+      onSound("water");
       splash(x, y - 8, "#8fd0ee", 7);
     }
   }
@@ -429,7 +432,9 @@ export function createScene(canvas, { onHarvest, still }) {
   const onClick = (event) => {
     const { x, y } = toScene(event);
     const target = hit(x, y);
-    if (target) actions[target.type](target);
+    if (!target) return;
+    actions[target.type](target);
+    if (target.type !== "tile") onSound(target.type);
   };
   const onMove = (event) => {
     pointer = toScene(event);
