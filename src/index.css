@@ -9,7 +9,29 @@
   --gold: #e9c46a;
   --display: "Press Start 2P", monospace;
   --body: "VT323", monospace;
-  --px: 8px; /* one "pixel" of the window frame */
+  --px: 0.5rem; /* one "pixel" of the window frame */
+  --scale: 1;
+  font-size: calc(16px * var(--scale));
+}
+
+/* Large monitors get everything bigger, farm included. Steps of a half keep each
+   art pixel a whole number of screen pixels, so nothing blurs. */
+@media (min-width: 2100px) and (min-height: 1100px) {
+  :root {
+    --scale: 1.5;
+  }
+}
+
+@media (min-width: 2900px) and (min-height: 1500px) {
+  :root {
+    --scale: 2;
+  }
+}
+
+@media (min-width: 3600px) and (min-height: 1800px) {
+  :root {
+    --scale: 2.5;
+  }
 }
 
 *,
@@ -22,7 +44,7 @@ body {
   margin: 0;
   background: #6fae45; /* the farm's grass, until it paints */
   color: var(--ink);
-  font: 24px/1.35 var(--body);
+  font: 1.5rem/1.35 var(--body);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -36,12 +58,12 @@ h3 {
 
 a {
   color: var(--maroon);
-  text-underline-offset: 4px;
+  text-underline-offset: 0.25rem;
 }
 
 :focus-visible {
-  outline: 4px solid var(--gold);
-  outline-offset: 2px;
+  outline: 0.25rem solid var(--gold);
+  outline-offset: 0.125rem;
 }
 
 ::selection {
@@ -51,9 +73,9 @@ a {
 
 @media (max-width: 599px) {
   :root {
-    --px: 5px;
+    --px: 0.3125rem;
   }
   body {
-    font-size: 22px;
+    font-size: 1.375rem;
   }
 }

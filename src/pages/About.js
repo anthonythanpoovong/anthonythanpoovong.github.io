@@ -1,4 +1,5 @@
 import GitHubCalendar from "react-github-calendar";
+import { readScale } from "../scale";
 import {
   SiConfluence,
   SiJira,
@@ -118,9 +119,9 @@ function About() {
             username="anthonythanpoovong"
             theme={calendarTheme}
             blockRadius={0}
-            blockSize={13}
-            blockMargin={3}
-            fontSize={20}
+            blockSize={13 * readScale()}
+            blockMargin={3 * readScale()}
+            fontSize={20 * readScale()}
           />
         </div>
       </section>

@@ -20,9 +20,8 @@ const projects = [
     description: (
       <ul>
         <li>
-          Full-stack application that uses LLMs to preprocess CSV and JSON
-          files for summaries and interactive visualizations from open-ended
-          prompts
+          Full-stack application that uses LLMs to preprocess CSV and JSON files
+          for summaries and interactive visualizations from open-ended prompts
         </li>
         <li>
           Uses LangChain to run GPT-4o and Gemini 1.5 Flash side by side for
@@ -84,13 +83,13 @@ const projects = [
     description: (
       <ul>
         <li>
-          Keeps track of the number of clients within a given service area,
-          peak usage times of the system, and key logs of satellites in orbit.
+          Keeps track of the number of clients within a given service area, peak
+          usage times of the system, and key logs of satellites in orbit.
         </li>
         <li>
-          The backend portion is a combination of FastAPI application
-          utilizing websockets for real-time data, RabbitMQ to handle logs,
-          MongoDB for storage.
+          The backend portion is a combination of FastAPI application utilizing
+          websockets for real-time data, RabbitMQ to handle logs, MongoDB for
+          storage.
         </li>
       </ul>
     ),
@@ -109,8 +108,7 @@ const projects = [
       "RabbitMQ",
     ],
     status: "Completed",
-    github:
-      "https://github.com/anthonythanpoovong/Satellite-Monitoring-System",
+    github: "https://github.com/anthonythanpoovong/Satellite-Monitoring-System",
   },
   {
     image: recognize,
@@ -131,13 +129,7 @@ const projects = [
         </li>
       </ul>
     ),
-    skills: [
-      "Python",
-      "FastAPI",
-      "OpenCV",
-      "TensorFlow",
-      "React",
-    ],
+    skills: ["Python", "FastAPI", "OpenCV", "TensorFlow", "React"],
     status: "Completed",
     github: "https://github.com/anthonythanpoovong/Road-Sign-Tracker",
   },
@@ -164,13 +156,7 @@ const projects = [
         </li>
       </ul>
     ),
-    skills: [
-      "Python",
-      "FastAPI",
-      "MongoDB",
-      "React",
-      "TypeScript",
-    ],
+    skills: ["Python", "FastAPI", "MongoDB", "React", "TypeScript"],
     status: "Completed",
     github:
       "https://github.com/anthonythanpoovong/BizPoints-Customer-Support-Ticketing-System",
@@ -182,9 +168,7 @@ const projects = [
       <ul>
         <li>RSA used for key exchange & AES for secure communication</li>
         <li>Create new accounts with unique account numbers</li>
-        <li>
-          Persist balances even after server restarts via transaction log
-        </li>
+        <li>Persist balances even after server restarts via transaction log</li>
         <li>Deposit, withdraw, and check balance functionalities</li>
         <li>TCP socket-based communication between client and server</li>
       </ul>
@@ -198,9 +182,7 @@ const projects = [
     title: "Full Stack Discord Clone",
     description: (
       <ul>
-        <li>
-          Replicating the discord application both front-end and back-end
-        </li>
+        <li>Replicating the discord application both front-end and back-end</li>
         <li>Users are able to login and message other people</li>
         <li>These messages are stored on the user's account</li>
         <li>Users are able to create servers and group chats as well</li>
@@ -264,13 +246,7 @@ const projects = [
         <li>Microservices deployed on Google Cloud</li>
       </ul>
     ),
-    skills: [
-      "Java",
-      "HTML5",
-      "CSS3",
-      "Docker",
-      "Kubernetes",
-    ],
+    skills: ["Java", "HTML5", "CSS3", "Docker", "Kubernetes"],
     status: "Completed",
     github: "https://github.com/Resumeholic/resumeholic-prototype",
   },
@@ -280,8 +256,8 @@ const projects = [
     description: (
       <ul>
         <li>
-          A book store application that allows customers to purchase books
-          from a catalog using checkboxes
+          A book store application that allows customers to purchase books from
+          a catalog using checkboxes
         </li>
         <li>Owners can add books and adjust prices</li>
         <li>Used a hashmap to store the books</li>
@@ -307,8 +283,7 @@ const projects = [
     skills: ["SQL", "Oracle"],
     github:
       "https://github.com/anthonythanpoovong/University-Administration-System",
-    demo:
-      "https://apex.oracle.com/pls/apex/r/ramss/better-ramss/login?session=14818000220722",
+    demo: "https://apex.oracle.com/pls/apex/r/ramss/better-ramss/login?session=14818000220722",
   },
   {
     image: tictactoe,
@@ -334,10 +309,7 @@ const projects = [
         <li>Created infographics and charts for data visualization</li>
       </ul>
     ),
-    skills: [
-      "Python",
-      "Jupyter",
-    ],
+    skills: ["Python", "Jupyter"],
     status: "Completed",
     github:
       "https://github.com/anthonythanpoovong/Helicopter-Prison-Break-Analysis",
@@ -353,10 +325,7 @@ const projects = [
         <li>Components: Arduino Uno, LCD, 4x4 Keypad, Solenoid Lock</li>
       </ul>
     ),
-    skills: [
-      "C++",
-      "Arduino",
-    ],
+    skills: ["C++", "Arduino"],
     status: "Completed",
     github: "https://github.com/anthonythanpoovong/Keypad-Door-Lock",
   },
