@@ -31,7 +31,10 @@ function App() {
           />
           <Route path="*" element={<p>There is no page at this address.</p>} />
           {/* The address before the redesign. */}
-          <Route path="/project" element={<Navigate to="/projects" replace />} />
+          <Route
+            path="/project"
+            element={<Navigate to="/projects" replace />}
+          />
         </Route>
       </Routes>
     </BrowserRouter>

@@ -1,19 +1,30 @@
+/* Centres the window between the sky and the crops, and scrolls if it is taller. */
+#root {
+  --sky: 3.5rem;
+  --field: 8rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--sky) 0 var(--field);
+}
+
 .terminal {
-  --gap: clamp(12px, 3vw, 40px);
-  --sky: 56px; /* room for the farm above and below */
-  --field: 128px;
+  --gap: clamp(0.75rem, 3vw, 2.5rem);
   position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
-  width: min(920px, 100% - 2 * (var(--gap) + var(--px)));
-  min-height: calc(100vh - var(--sky) - var(--field));
-  min-height: calc(100dvh - var(--sky) - var(--field));
-  margin: var(--sky) auto var(--field);
+  width: min(57.5rem, 100% - 2 * (var(--gap) + var(--px)));
+  min-height: min(44.25rem, 100vh - var(--sky) - var(--field));
+  min-height: min(44.25rem, 100dvh - var(--sky) - var(--field));
+  margin: auto;
   background: var(--paper);
   /* Four offset shadows leave the corners empty, which reads as pixel-cut. */
-  box-shadow: 0 calc(-1 * var(--px)) 0 var(--maroon),
-    0 var(--px) 0 var(--maroon), calc(-1 * var(--px)) 0 0 var(--maroon),
+  box-shadow:
+    0 calc(-1 * var(--px)) 0 var(--maroon),
+    0 var(--px) 0 var(--maroon),
+    calc(-1 * var(--px)) 0 0 var(--maroon),
     var(--px) 0 0 var(--maroon);
 }
 
@@ -24,22 +35,22 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(4px, 2vw, 16px);
-  padding: 4px 12px 10px;
+  gap: clamp(0.25rem, 2vw, 1rem);
+  padding: 0.25rem 0.75rem 0.625rem;
   background: var(--maroon);
 }
 
 .sound-toggle {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 2.75rem;
+  height: 2.75rem;
   margin-left: auto;
   padding: 0;
   border: 0;
   background: none;
   color: #fff;
-  font-size: 22px;
+  font-size: 1.375rem;
   cursor: pointer;
 }
 
@@ -50,27 +61,27 @@
 .terminal-title {
   display: flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 2.75rem;
   color: #fff;
-  font: 14px/1 var(--display);
+  font: 0.875rem/1 var(--display);
   text-decoration: none;
 }
 
 .terminal-screen {
   flex: 1;
-  padding: clamp(20px, 3vw, 30px) clamp(20px, 4vw, 44px);
+  padding: clamp(1.25rem, 3vw, 1.875rem) clamp(1.25rem, 4vw, 2.75rem);
 }
 
 .terminal-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 32px;
+  gap: 1rem;
+  margin-bottom: 2rem;
 }
 
 .terminal-heading h1 {
-  font-size: clamp(18px, 4.4vw, 32px);
+  font-size: clamp(1.125rem, 4.4vw, 2rem);
   line-height: 1.4;
 }
 
@@ -81,8 +92,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 12px;
-  padding: 10px clamp(12px, 4vw, 44px);
+  gap: 0 0.75rem;
+  padding: 0.625rem clamp(0.75rem, 4vw, 2.75rem);
   background: var(--paper);
   border-top: var(--px) solid var(--line);
 }
@@ -94,7 +105,7 @@
 .terminal-prompt input {
   flex: 1;
   min-width: 0;
-  height: 44px;
+  height: 2.75rem;
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -129,8 +140,8 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 0 16px;
+  min-height: 2.75rem;
+  padding: 0 1rem;
   border: 0;
   border-radius: 0;
   background: var(--maroon);
@@ -146,23 +157,23 @@
 }
 
 @media (min-width: 700px) and (min-height: 700px) {
-  .terminal {
-    --sky: 40px;
-    --field: 152px;
+  #root {
+    --sky: 2.5rem;
+    --field: 9.5rem;
   }
 }
 
 @media (max-width: 599px) {
   .terminal-title {
-    font-size: 11px;
+    font-size: 0.6875rem;
   }
 }
 
 @media (max-width: 359px) {
   .terminal-bar {
-    padding-inline: 8px;
+    padding-inline: 0.5rem;
   }
   .terminal-title {
-    font-size: 8px;
+    font-size: 0.5rem;
   }
 }

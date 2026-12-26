@@ -1,3 +1,4 @@
+import { readScale } from "../scale";
 import {
   cropColor,
   cropKinds,
@@ -56,11 +57,14 @@ export function createScene(canvas, { onHarvest, onSound, still }) {
   ]);
 
   function layout() {
-    scale = window.innerWidth < 700 ? 3 : 4;
-    width = Math.ceil(canvas.clientWidth / scale);
-    height = Math.ceil(canvas.clientHeight / scale);
+    scale = (window.innerWidth < 700 ? 3 : 4) * readScale();
+    width = Math.ceil(document.documentElement.clientWidth / scale);
+    height = Math.ceil(window.innerHeight / scale);
     canvas.width = width;
     canvas.height = height;
+    // Sized in whole art pixels, so the browser never stretches it.
+    canvas.style.width = `${width * scale}px`;
+    canvas.style.height = `${height * scale}px`;
     ground = Math.round(height * 0.64);
     sun = { x: Math.round(width * 0.07) + 6, y: 16, r: 9 };
     house = { x: width - 58, y: ground - 42, puff: 0 };
