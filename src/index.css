@@ -1,8 +1,59 @@
-@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@500&display=swap");
+/* Same palette as the UGC page in public/ugc/index.html. */
+:root {
+  --page: #f4eee6;
+  --paper: #fffdf9;
+  --ink: #241615;
+  --muted: #6b5550;
+  --line: #e3d8cc;
+  --maroon: #7a1f1a;
+  --gold: #e9c46a;
+  --display: "Press Start 2P", monospace;
+  --body: "VT323", monospace;
+  --px: 8px; /* one "pixel" of the window frame */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: "Raleway", serif !important;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background-image: linear-gradient(to left, rgb(27 20 41), rgb(20 15 35));
+  background: var(--page);
+  color: var(--ink);
+  font: 24px/1.35 var(--body);
+  -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+}
+
+a {
+  color: var(--maroon);
+  text-underline-offset: 4px;
+}
+
+:focus-visible {
+  outline: 4px solid var(--gold);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--maroon);
+  color: #fff;
+}
+
+@media (max-width: 599px) {
+  :root {
+    --px: 5px;
+  }
+  body {
+    font-size: 22px;
+  }
 }
