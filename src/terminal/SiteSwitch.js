@@ -1,4 +1,3 @@
-import React from "react";
 import "./SiteSwitch.css";
 
 // A plain link, not a router <Link>: /ugc/ is a standalone page in public/ugc.

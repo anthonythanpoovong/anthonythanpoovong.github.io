@@ -1,7 +1,7 @@
 // GitHub Pages only serves files that exist, so give every route in src/App.js its own page.
 const fs = require("fs");
 
-for (const route of ["about", "project", "resume", "experience"]) {
+for (const route of ["about", "projects", "project", "resume", "experience"]) {
   fs.mkdirSync(`build/${route}`);
   fs.copyFileSync("build/index.html", `build/${route}/index.html`);
 }

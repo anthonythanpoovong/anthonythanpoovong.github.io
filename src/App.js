@@ -1,51 +1,40 @@
-import React, { useState, useEffect } from "react";
-import Preloader from "../src/components/Pre";
-import Navbar from "./components/Navbar";
-import Home from "./components/Home/Home";
-import About from "./components/About/About";
-import Projects from "./components/Projects/Projects";
-import Experience from './components/Experience/Experience';
-import Footer from "./components/Footer";
-import Resume from "./components/Resume/ResumeNew";
-import {
-  BrowserRouter as Router,
-  Route,
-  Routes,
-} from "react-router-dom";
-import ScrollToTop from "./components/ScrollToTop";
-import UgcRedirect from "./components/UgcRedirect";
-import "./style.css";
-import "./App.css";
-import "bootstrap/dist/css/bootstrap.min.css";
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import About from "./pages/About";
+import Experience from "./pages/Experience";
+import Home from "./pages/Home";
+import Projects from "./pages/Projects";
+import UgcRedirect from "./pages/UgcRedirect";
+import Terminal from "./terminal/Terminal";
+import "./pages/pages.css";
+
+// Carries the PDF viewer, so it only loads when opened.
+const Resume = lazy(() => import("./pages/Resume"));
 
 function App() {
-  const [load, upadateLoad] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      upadateLoad(false);
-    }, 1200);
-
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
-    <Router>
-      <Preloader load={load} />
-      <div className="App" id={load ? "no-scroll" : "scroll"}>
-        <Navbar />
-        <ScrollToTop />
-        <Routes>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/ugc" element={<UgcRedirect />} />
+        <Route element={<Terminal />}>
           <Route path="/" element={<Home />} />
-          <Route path="/project" element={<Projects />} />
           <Route path="/about" element={<About />} />
-          <Route path="/resume" element={<Resume />} />
+          <Route path="/projects" element={<Projects />} />
           <Route path="/experience" element={<Experience />} />
-          <Route path="/ugc" element={<UgcRedirect />} />
-        </Routes>
-        <Footer />
-      </div>
-    </Router>
+          <Route
+            path="/resume"
+            element={
+              <Suspense fallback="Loading resume...">
+                <Resume />
+              </Suspense>
+            }
+          />
+          <Route path="*" element={<p>There is no page at this address.</p>} />
+          {/* The address before the redesign. */}
+          <Route path="/project" element={<Navigate to="/projects" replace />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 
