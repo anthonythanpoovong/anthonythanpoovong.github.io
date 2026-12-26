@@ -1,3 +1,4 @@
+import { play } from "../sound/player";
 import projects from "../content/projects";
 
 function Projects() {
@@ -5,7 +6,7 @@ function Projects() {
     <div className="projects">
       {projects.map((project, index) => (
         <details key={project.title} open={index === 0}>
-          <summary>
+          <summary onClick={() => play("toggle")}>
             <h2>{project.title}</h2>
           </summary>
           <div className="project">

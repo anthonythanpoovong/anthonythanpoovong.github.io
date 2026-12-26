@@ -24,9 +24,27 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: clamp(4px, 2vw, 16px);
   padding: 4px 12px 10px;
   background: var(--maroon);
+}
+
+.sound-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.sound-toggle:hover {
+  background: #5e1512;
 }
 
 .terminal-title {
@@ -137,5 +155,14 @@
 @media (max-width: 599px) {
   .terminal-title {
     font-size: 11px;
+  }
+}
+
+@media (max-width: 359px) {
+  .terminal-bar {
+    padding-inline: 8px;
+  }
+  .terminal-title {
+    font-size: 8px;
   }
 }

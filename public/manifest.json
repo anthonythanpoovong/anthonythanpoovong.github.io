@@ -1,7 +1,7 @@
 {
   "short_name": "Anthony T",
   "name": "Anthony Thanpoovong",
-  "icons": [{ "src": "favicon.png", "sizes": "228x228", "type": "image/png" }],
+  "icons": [{ "src": "icon.png", "sizes": "192x192", "type": "image/png" }],
   "start_url": ".",
   "display": "standalone",
   "theme_color": "#7A1F1A",

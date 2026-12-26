@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { play } from "../sound/player";
 import { createScene } from "./scene";
 import "./Farm.css";
 
@@ -8,7 +9,7 @@ function Farm({ onHarvest }) {
 
   useEffect(() => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    return createScene(canvas.current, { onHarvest, still });
+    return createScene(canvas.current, { onHarvest, onSound: play, still });
   }, [onHarvest]);
 
   return <canvas ref={canvas} className="farm" aria-hidden="true" />;
