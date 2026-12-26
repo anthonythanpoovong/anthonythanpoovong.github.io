@@ -8,8 +8,9 @@ import {
   SiVisualstudiocode,
 } from "react-icons/si";
 
+// Same groups, order and wording as the resume.
 const skills = {
-  Languages: [
+  "Languages and frameworks": [
     "Java",
     "Python",
     "Go",
@@ -18,19 +19,24 @@ const skills = {
     "MySQL",
     "JavaScript",
     "TypeScript",
+    "Tailwind CSS",
+    "React",
+    "LangChain",
   ],
-  Frameworks: ["React", "Tailwind CSS", "LangChain", "Node.js"],
-  Platforms: [
+  Technologies: [
     "Linux",
     "Git",
+    "Node.js",
     "Docker",
     "Kubernetes",
     "Power BI",
     "Azure",
     "AWS",
-    "Google Cloud",
+    "GCP",
     "Supabase",
     "PostgreSQL",
+    "CI/CD",
+    "DevOps",
   ],
 };
 
