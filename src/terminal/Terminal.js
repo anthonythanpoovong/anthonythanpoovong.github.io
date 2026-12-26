@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
+import Farm from "../farm/Farm";
 import { links, sections } from "./sections";
 import SiteSwitch from "./SiteSwitch";
 import "./Terminal.css";
@@ -14,9 +15,12 @@ function Terminal() {
   const [message, setMessage] = useState("");
   const [selected, setSelected] = useState(0);
 
+  const [harvested, setHarvested] = useState(0);
+  const addHarvest = useCallback(() => setHarvested((count) => count + 1), []);
+
   const isHome = pathname === "/";
   const current = sections.find(
-    (section) => section.path === pathname.replace(/\/$/, "")
+    (section) => section.path === pathname.replace(/\/$/, ""),
   );
   // Enter on an empty prompt runs the suggestion shown in it.
   const suggestion = isHome ? sections[selected].name : "menu";
@@ -27,7 +31,10 @@ function Terminal() {
   };
 
   const run = (text) => {
-    const name = text.trim().toLowerCase().replace(/^(cd|open)\s+/, "");
+    const name = text
+      .trim()
+      .toLowerCase()
+      .replace(/^(cd|open)\s+/, "");
     const section = sections.find((item) => item.name === name);
     const link = links.find((item) => item.name === name);
     setCommand("");
@@ -59,7 +66,9 @@ function Terminal() {
       if (step && isHome) {
         event.preventDefault();
         setCommand("");
-        setSelected((index) => (index + step + sections.length) % sections.length);
+        setSelected(
+          (index) => (index + step + sections.length) % sections.length,
+        );
         input.current.focus({ preventScroll: true });
       } else if (event.key === "Escape") {
         setCommand("");
@@ -73,54 +82,57 @@ function Terminal() {
   }, [isHome, navigate]);
 
   return (
-    <div className="terminal">
-      <header className="terminal-bar">
-        <Link to="/" className="terminal-title">
-          anthony.exe
-        </Link>
-        <SiteSwitch />
-      </header>
+    <>
+      <Farm onHarvest={addHarvest} />
+      <div className="terminal">
+        <header className="terminal-bar">
+          <Link to="/" className="terminal-title">
+            anthony.exe
+          </Link>
+          <SiteSwitch />
+        </header>
 
-      <main className="terminal-screen">
-        {current && (
-          <div className="terminal-heading">
-            <h1>{current.label}</h1>
-            <Link to="/" className="button">
-              &lt; Menu
-            </Link>
-          </div>
-        )}
-        <Outlet context={{ selected, setSelected }} />
-      </main>
+        <main className="terminal-screen">
+          {current && (
+            <div className="terminal-heading">
+              <h1>{current.label}</h1>
+              <Link to="/" className="button">
+                &lt; Menu
+              </Link>
+            </div>
+          )}
+          <Outlet context={{ selected, setSelected, harvested }} />
+        </main>
 
-      <form
-        className="terminal-prompt"
-        onSubmit={(event) => {
-          event.preventDefault();
-          run(command || suggestion);
-        }}
-      >
-        <p className="terminal-message" role="status">
-          {message}
-        </p>
-        <label htmlFor="command">visitor:~$</label>
-        <input
-          id="command"
-          ref={input}
-          value={command}
-          placeholder={suggestion}
-          onChange={(event) => setCommand(event.target.value)}
-          autoCapitalize="none"
-          autoComplete="off"
-          autoCorrect="off"
-          spellCheck="false"
-          enterKeyHint="go"
-        />
-        <button type="submit" className="button">
-          Enter
-        </button>
-      </form>
-    </div>
+        <form
+          className="terminal-prompt"
+          onSubmit={(event) => {
+            event.preventDefault();
+            run(command || suggestion);
+          }}
+        >
+          <p className="terminal-message" role="status">
+            {message}
+          </p>
+          <label htmlFor="command">visitor:~$</label>
+          <input
+            id="command"
+            ref={input}
+            value={command}
+            placeholder={suggestion}
+            onChange={(event) => setCommand(event.target.value)}
+            autoCapitalize="none"
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck="false"
+            enterKeyHint="go"
+          />
+          <button type="submit" className="button">
+            Enter
+          </button>
+        </form>
+      </div>
+    </>
   );
 }
 

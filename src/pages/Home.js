@@ -2,7 +2,7 @@ import { Link, useOutletContext } from "react-router-dom";
 import { links, sections } from "../terminal/sections";
 
 function Home() {
-  const { selected, setSelected } = useOutletContext();
+  const { selected, setSelected, harvested } = useOutletContext();
 
   return (
     <>
@@ -45,9 +45,14 @@ function Home() {
           </ul>
           <p className="hint">
             <span className="hint-keys">
-              Use the arrow keys or type a name, then press Enter.
+              Arrow keys or type a name, then press Enter.
             </span>
             <span className="hint-touch">Tap a section to open it.</span>
+          </p>
+          <p className="hint">
+            {harvested
+              ? `Crops harvested: ${harvested}`
+              : "Try the soil, trees, hens or sun outside."}
           </p>
         </nav>
       </div>

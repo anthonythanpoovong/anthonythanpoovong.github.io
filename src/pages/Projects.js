@@ -19,7 +19,12 @@ function Projects() {
               </ul>
               {project.status && <p className="status">{project.status}</p>}
               {project.github && (
-                <a className="button" href={project.github} target="_blank" rel="noreferrer">
+                <a
+                  className="button"
+                  href={project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   View on GitHub
                 </a>
               )}

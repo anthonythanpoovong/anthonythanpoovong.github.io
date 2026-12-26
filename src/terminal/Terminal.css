@@ -1,11 +1,15 @@
 .terminal {
   --gap: clamp(12px, 3vw, 40px);
+  --sky: 56px; /* room for the farm above and below */
+  --field: 128px;
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  width: min(1080px, 100% - 2 * (var(--gap) + var(--px)));
-  min-height: calc(100vh - 2 * (var(--gap) + var(--px)));
-  min-height: calc(100dvh - 2 * (var(--gap) + var(--px)));
-  margin: calc(var(--gap) + var(--px)) auto;
+  width: min(920px, 100% - 2 * (var(--gap) + var(--px)));
+  min-height: calc(100vh - var(--sky) - var(--field));
+  min-height: calc(100dvh - var(--sky) - var(--field));
+  margin: var(--sky) auto var(--field);
   background: var(--paper);
   /* Four offset shadows leave the corners empty, which reads as pixel-cut. */
   box-shadow: 0 calc(-1 * var(--px)) 0 var(--maroon),
@@ -36,7 +40,7 @@
 
 .terminal-screen {
   flex: 1;
-  padding: clamp(20px, 4vw, 44px);
+  padding: clamp(20px, 3vw, 30px) clamp(20px, 4vw, 44px);
 }
 
 .terminal-heading {
@@ -121,6 +125,13 @@
 
 .button:hover {
   background: #5e1512;
+}
+
+@media (min-width: 700px) and (min-height: 700px) {
+  .terminal {
+    --sky: 40px;
+    --field: 152px;
+  }
 }
 
 @media (max-width: 599px) {

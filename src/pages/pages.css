@@ -3,7 +3,7 @@
   display: grid;
   grid-template-columns: auto 1fr;
   grid-template-rows: auto 1fr;
-  gap: 28px clamp(24px, 4vw, 48px);
+  gap: 18px clamp(24px, 4vw, 48px);
 }
 
 .portrait {
@@ -59,7 +59,7 @@
 .menu a {
   display: flex;
   align-items: center;
-  min-height: 48px;
+  min-height: 44px;
   padding: 0 14px;
   color: var(--ink);
   font-size: 30px;
@@ -83,9 +83,13 @@
 }
 
 .hint {
-  margin: 16px 0 0;
+  margin: 10px 0 0;
   padding-left: 14px;
   color: var(--muted);
+}
+
+.hint + .hint {
+  margin-top: 0;
 }
 
 .hint-touch {
@@ -96,7 +100,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 28px;
-  margin-top: 28px;
+  margin-top: 12px;
 }
 
 .home-links a {
@@ -172,6 +176,30 @@
 .tags li {
   padding: 4px 12px;
   background: var(--page);
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tools li {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 18px 8px 12px;
+  background: var(--page);
+  line-height: 1;
+}
+
+.tools svg {
+  width: 40px;
+  height: 40px;
+  color: var(--maroon);
 }
 
 .calendar {

@@ -1,12 +1,55 @@
 import GitHubCalendar from "react-github-calendar";
+import {
+  SiConfluence,
+  SiJira,
+  SiMicrosoftteams,
+  SiSlack,
+  SiTrello,
+  SiVisualstudiocode,
+} from "react-icons/si";
 
 const skills = {
-  Languages: ["Java", "Python", "Go", "C", "SQL", "MySQL", "JavaScript", "TypeScript"],
+  Languages: [
+    "Java",
+    "Python",
+    "Go",
+    "C",
+    "SQL",
+    "MySQL",
+    "JavaScript",
+    "TypeScript",
+  ],
   Frameworks: ["React", "Tailwind CSS", "LangChain", "Node.js"],
-  Tools: ["Linux", "Git", "Docker", "Kubernetes", "Power BI", "Azure", "AWS", "Google Cloud", "Supabase", "PostgreSQL"],
+  Platforms: [
+    "Linux",
+    "Git",
+    "Docker",
+    "Kubernetes",
+    "Power BI",
+    "Azure",
+    "AWS",
+    "Google Cloud",
+    "Supabase",
+    "PostgreSQL",
+  ],
 };
 
-const interests = ["Video games", "Weight lifting", "Running", "Trying new food spots", "Playing sports"];
+const tools = [
+  ["VS Code", SiVisualstudiocode],
+  ["Jira", SiJira],
+  ["Confluence", SiConfluence],
+  ["Trello", SiTrello],
+  ["Slack", SiSlack],
+  ["Teams", SiMicrosoftteams],
+];
+
+const interests = [
+  "Video games",
+  "Weight lifting",
+  "Running",
+  "Trying new food spots",
+  "Playing sports",
+];
 
 const calendarTheme = {
   level0: "#e3d8cc",
@@ -47,6 +90,17 @@ function About() {
           <Tags items={items} />
         </section>
       ))}
+      <section>
+        <h2>Tools I use</h2>
+        <ul className="tools">
+          {tools.map(([name, Icon]) => (
+            <li key={name}>
+              <Icon aria-hidden="true" />
+              {name}
+            </li>
+          ))}
+        </ul>
+      </section>
       <section>
         <h2>Off the clock</h2>
         <Tags items={interests} />

@@ -4,7 +4,7 @@ import pdf from "../Assets/Resume.pdf";
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   "pdfjs-dist/build/pdf.worker.min.mjs",
-  import.meta.url
+  import.meta.url,
 ).toString();
 
 function Resume() {
@@ -20,7 +20,12 @@ function Resume() {
 
   return (
     <div className="stack">
-      <a className="button resume-download" href={pdf} target="_blank" rel="noreferrer">
+      <a
+        className="button resume-download"
+        href={pdf}
+        target="_blank"
+        rel="noreferrer"
+      >
         Download PDF
       </a>
       <div ref={container} className="resume">
